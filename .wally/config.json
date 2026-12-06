@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "readiness": "ready",
+  "gaps": [],
+  "build": {
+    "command": "make build",
+    "guide": "",
+    "verify": "make all",
+    "rollback": "make clean"
+  },
+  "it": {
+    "command": "make test",
+    "guide": "",
+    "success_criteria": "pytest passes with coverage; PostgreSQL cases must run against a real server via TEST_POSTGRES_DSN and must not skip (skipped PG cases do not prove compatibility)."
+  }
+}
