@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "build": {
+    "command": "make build",
+    "guide": "",
+    "verify": "make lint && make typecheck && make test",
+    "rollback": "make clean",
+    "readiness": "ready"
+  },
+  "it": {
+    "command": "make test",
+    "guide": "",
+    "success_criteria": "The CI quality job passes on Python 3.12 and 3.13: make lint (Ruff check and format check), make typecheck (mypy --strict src), make test (pytest --cov=octop_memory --cov-report=term-missing), and the real Harness background review test (uv run --no-sync pytest tests/test_backend_parity.py -k HarnessManualReview -q -rs). PostgreSQL behavior tests require TEST_POSTGRES_DSN pointing to a reachable PostgreSQL 16 test server; skipped PG cases do not prove compatibility.",
+    "readiness": "ready"
+  }
+}
